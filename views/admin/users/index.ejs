@@ -6,7 +6,7 @@
         <%- include('../../partials/admin-header') %>
           <div class="admin-content p-4">
 
-            <!-- Error/Success Alerts (if any) -->
+           
             <% if (locals.error) { %>
               <div class="alert alert-danger alert-dismissible fade show rounded-0" role="alert">
                 <%= error %>
@@ -481,22 +481,22 @@
               <div class="modal-body">
                 <div class="row g-3">
                   <div class="col-md-6">
-                    <label class="form-label small text-muted">First Name</label>
+                    <label class="form-label small" style="color:#aaa">First Name</label>
                     <input type="text" name="firstName" id="editFirstName"
                       class="form-control bg-black border-secondary text-white shadow-none" required>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label small text-muted">Last Name</label>
+                    <label class="form-label small" style="color:#aaa">Last Name</label>
                     <input type="text" name="lastName" id="editLastName"
                       class="form-control bg-black border-secondary text-white shadow-none" required>
                   </div>
                   <div class="col-12">
-                    <label class="form-label small text-muted">Email Address</label>
+                    <label class="form-label small" style="color:#aaa">Email Address</label>
                     <input type="email" name="email" id="editEmail"
                       class="form-control bg-black border-secondary text-white shadow-none" required>
                   </div>
                   <div class="col-md-4">
-                    <label class="form-label small text-muted">Role</label>
+                    <label class="form-label small" style="color:#aaa">Role</label>
                     <select name="role" id="editRole"
                       class="form-select bg-black border-secondary text-white shadow-none">
                       <option value="user">User</option>
@@ -504,7 +504,7 @@
                     </select>
                   </div>
                   <div class="col-md-4">
-                    <label class="form-label small text-muted">Premium</label>
+                    <label class="form-label small" style="color:#aaa">Premium</label>
                     <select name="isPremium" id="editPremium"
                       class="form-select bg-black border-secondary text-white shadow-none">
                       <option value="false">NO</option>
@@ -512,7 +512,7 @@
                     </select>
                   </div>
                   <div class="col-md-4">
-                    <label class="form-label small text-muted">Status</label>
+                    <label class="form-label small" style="color:#aaa">Status</label>
                     <select name="status" id="editStatus"
                       class="form-select bg-black border-secondary text-white shadow-none">
                       <option value="active">Active</option>

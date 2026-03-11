@@ -14,21 +14,42 @@
                     <!-- Main Content -->
                     <div class="col-lg-9">
                         <div class="section-card p-4 bg-dark border border-secondary mb-3"
-                            style="border-top: 4px solid #FFD700;">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="usertype-label text-muted small fw-bold text-uppercase mb-1">Account Type</div>
-                                    <div class="fw-bold h5 mb-0">
-                                        <%= locals.user && user.isPremium ? 'Premium Member' : 'Regular Member' %>
+                                    style="border-top: 4px solid <%= user.isPremium ? '#FFD700' : '#aaa' %>;">
+                                    
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        
+                                        <div>
+                                            <div class="usertype-label text-danger small fw-bold text-uppercase mb-1">
+                                                Account Type
+                                            </div>
+
+                                            <div class="fw-bold h5 mb-0"
+                                                style="color:<%= user.isPremium ? '#FFD700' : '#aaa' %>;">
+                                                
+                                                <%= user.isPremium ? 'Premium Member' : 'Regular Member' %>
+
+                                            </div>
+
+                                            <small style="color:#aaaaaa;">
+                                                This field is managed by Comizon.
+                                            </small>
+                                        </div>
+
+
+                                        <div class="premium-badge p-2 rounded fw-bold 
+                                            <%= user.isPremium ? 'bg-warning text-black' : 'bg-secondary text-white' %>">
+
+                                            <% if (user.isPremium) { %>
+                                                <i class="fas fa-crown me-1"></i> PREMIUM
+                                            <% } else { %>
+                                                <i class="fas fa-user me-1"></i> REGULAR
+                                            <% } %>
+
+                                        </div>
+
                                     </div>
-                                    <small class="text-muted">This field is managed by Comizon.</small>
+
                                 </div>
-                                <div class="premium-badge p-2 bg-warning rounded text-black fw-bold">
-                                    <i class="fas fa-crown me-1"></i>
-                                    <%= locals.user && user.isPremium ? 'PREMIUM' : 'REGULAR' %>
-                                </div>
-                            </div>
-                        </div>
 
                         <div class="section-card p-4 bg-dark border border-secondary mb-4">
                             <div class="section-title text-uppercase fw-bold mb-4 border-start border-4 border-danger ps-3">

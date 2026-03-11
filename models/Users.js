@@ -21,6 +21,7 @@ const userSchema = new mongoose.Schema({
     username:     { type: String },
     email:        { type: String, required: true, unique: true },
     passwordHash: { type: String },   
+    gender:       {type:String},
     googleId:     { type: String },   
     phone:        { type: String },
     role:         { type: String, default: 'user' },

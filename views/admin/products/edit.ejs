@@ -1,0 +1,135 @@
+<%- include('../../partials/admin-head') %>
+
+<body class="bg-black text-light">
+  <%- include('../../partials/admin-sidebar') %>
+
+  <div class="main-content">
+    <%- include('../../partials/admin-header') %>
+
+    <div class="admin-content p-4">
+
+      <% if (locals.error) { %>
+        <div class="alert alert-danger alert-dismissible fade show rounded-0" role="alert">
+          <%= error %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+      <% if (locals.success) { %>
+        <div class="alert alert-success alert-dismissible fade show rounded-0" role="alert">
+          <%= success %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <div class="admin-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h4 class="mb-0" style="color:var(--admin-gold);">Edit Product</h4>
+            <p class="text-muted small mb-0">Update product details</p>
+          </div>
+          <a href="/admin/products" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Products
+          </a>
+        </div>
+      </div>
+
+      <div class="admin-table p-4">
+        <form action="/admin/products/edit/<%= product._id %>" method="POST" enctype="multipart/form-data">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                <input type="text" class="form-control" name="productName" value="<%= product.productName %>" required>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Category</label>
+                  <select class="form-select" name="categoryId" required>
+                    <option value="">Select Category</option>
+                    <% if (locals.categories) { %>
+                      <% categories.forEach(cat => { %>
+                        <option value="<%= cat._id %>"
+                          <%= product.categoryId && product.categoryId.toString() === cat._id.toString() ? 'selected' : '' %>>
+                          <%= cat.categoryName %>
+                        </option>
+                      <% }) %>
+                    <% } %>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Author</label>
+                  <input type="text" class="form-control" name="author" value="<%= product.author || '' %>">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Publisher</label>
+                  <input type="text" class="form-control" name="publisher" value="<%= product.publisher || '' %>">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Premium</label>
+                  <select class="form-select" name="isPremium">
+                    <option value="false" <%= !product.isPremium ? 'selected' : '' %>>NO</option>
+                    <option value="true"  <%= product.isPremium  ? 'selected' : '' %>>YES</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Price ($)</label>
+                  <input type="number" class="form-control" name="price" value="<%= product.price %>" step="0.01" min="0" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Stock Quantity</label>
+                  <input type="number" class="form-control" name="stockQuantity" value="<%= product.stockQuantity %>" min="0" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="4"><%= product.description || '' %></textarea>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Product Image</label>
+              <div class="product-image-preview mb-3" id="editImagePreview">
+                <% if (product.imageUrl) { %>
+                  <img src="<%= product.imageUrl %>" alt="<%= product.productName %>"
+                    style="width:100%;height:180px;object-fit:cover;border-radius:4px;">
+                <% } else { %>
+                  <div class="text-center p-3">
+                    <i class="fas fa-image mb-2" style="font-size:2.5rem;color:#555;"></i>
+                    <p class="text-muted small mb-0">No image uploaded</p>
+                  </div>
+                <% } %>
+              </div>
+              <input type="file" class="form-control" name="image" id="editImageInput" accept="image/*">
+              <small class="text-muted">Leave empty to keep current image.</small>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end gap-2 mt-3">
+            <a href="/admin/products" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-admin-primary">
+              <i class="fas fa-save me-2"></i>Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('editImageInput').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('editImagePreview').innerHTML =
+          '<img src="' + e.target.result + '" style="width:100%;height:180px;object-fit:cover;border-radius:4px;">';
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

@@ -71,11 +71,10 @@ export const postSignup = async (req, res) => {
                 await User.findByIdAndDelete(existingEmailUser._id);
                 await OTP.deleteMany({ email: data.email.toLowerCase(), type: 'signup' });
             } else {
-                return renderSignup(
-                    'Please fix the errors below.',
-                    { email: 'An account with this email already exists. Try logging in instead.' }
-                );
-            }
+            return renderSignup(
+                'An account with this email already exists. Try logging in instead.'
+            );
+        }
         }
 
         const usernameExists = await User.findOne({ username: data.username });
@@ -84,10 +83,9 @@ export const postSignup = async (req, res) => {
                
                 await User.findByIdAndDelete(usernameExists._id);
             } else {
-                return renderSignup(
-                    'Please fix the errors below.',
-                    { username: 'This username is already taken. Please choose another.' }
-                );
+            return renderSignup(
+                'This username is already taken. Please choose another.'
+            );
             }
         }
 
@@ -115,6 +113,7 @@ export const postSignup = async (req, res) => {
             username: data.username,
             email: data.email.toLowerCase(),
             passwordHash,
+            gender:data.gender,
             phone: (data.countryCode || '') + data.phone,
             role: 'user',
             isActive: false,
@@ -137,7 +136,7 @@ export const postSignup = async (req, res) => {
         if (err.name === 'ZodError') {
             const fieldErrors = formatZodErrors(err);
             return renderSignup(
-                'Please fix the errors below.',
+                null,
                 fieldErrors,
                 getPasswordCriteriaErrors(formData.password || '')
             );
@@ -160,8 +159,13 @@ export const postLogin = async (req, res) => {
         const { email, password } = loginSchema.parse(req.body);
         const user = await User.findOne({ email: email.toLowerCase() });
 
-        if (!user || !user.isActive || user.isBlocked) {
+        if (!user || !user.isActive) {
             return renderLogin('Invalid credentials.');
+        }
+
+        // Blocked users get their own dedicated page
+        if (user.isBlocked) {
+            return res.redirect('/blocked');
         }
 
         const valid = await bcrypt.compare(password, user.passwordHash);
@@ -175,7 +179,7 @@ export const postLogin = async (req, res) => {
             await User.findByIdAndUpdate(user._id, { lastLogin: new Date() });
             return res.redirect('/admin/dashboard');
         } else {
-            req.session.user = { id: user._id, email: user.email, role: 'user' };
+            req.session.user = { id: user._id, email: user.email, role: 'user', isPremium: user.isPremium };
             delete req.session.admin;
             await User.findByIdAndUpdate(user._id, { lastLogin: new Date() });
             return res.redirect('/');
@@ -215,8 +219,8 @@ export const postVerifyOtp = async (req, res) => {
         }
 
         if (type === 'forgot_password') {
-            return res.redirect(`/reset-password?email=${encodeURIComponent(email)}`);
-        }
+    return res.redirect(`/change-password?email=${encodeURIComponent(email)}`);
+}
 
     } catch (err) {
         console.error(err);
@@ -262,25 +266,33 @@ export const postForgotPassword = async (req, res) => {
 
     try {
         const user = await User.findOne({ email: email.toLowerCase() });
-        if (user) {
-            const otp = Math.floor(100000 + Math.random() * 900000).toString();
-            const otpHash = await bcrypt.hash(otp, 10);
 
-            console.log(`[authController]  OTP Generated for forgot_password: ${email.toLowerCase()}`);
-            await OTP.create({ email: email.toLowerCase(), otp: otpHash, type: 'forgot_password' });
-            await sendOTP(email.toLowerCase(), otp, 'forgot_password');
-            console.log(`[authController]  OTP Email Sent for forgot_password: ${email.toLowerCase()}`);
-
+        if (!user) {
+            // Don't reveal if email exists or not
+            return res.render('user/forgot-password', {
+                title: 'Forgot Password',
+                error: null,
+                message: 'If that email is registered, we have sent a reset code.',
+            });
         }
+
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        const otpHash = await bcrypt.hash(otp, 10);
+
+        await OTP.deleteMany({ email: email.toLowerCase(), type: 'forgot_password' }); // clear old OTPs
+        await OTP.create({ email: email.toLowerCase(), otp: otpHash, type: 'forgot_password' });
+        await sendOTP(email.toLowerCase(), otp, 'forgot_password');
+
+        return res.redirect(`/verify-otp?email=${encodeURIComponent(email.toLowerCase())}&type=forgot_password`);
+
     } catch (err) {
         console.error(err);
+        res.render('user/forgot-password', {
+            title: 'Forgot Password',
+            error: 'Something went wrong. Please try again.',
+            message: null,
+        });
     }
-
-    res.render('user/forgot-password', {
-        title: 'Forgot Password',
-        error: null,
-        message: 'If that email is registered, we have sent a reset code.',
-    });
 };
 
 
@@ -310,6 +322,53 @@ export const postResetPassword = async (req, res) => {
 
     } catch {
         renderReset('Password does not meet security requirements.');
+    }
+};
+
+
+export const getfChangePassword = (req, res) => {
+    if (!req.query.email) return res.redirect('/forgot-password');
+    res.render('user/change-password', {
+        title: 'Change Password',
+        email: req.query.email,
+        error: null,
+    });
+};
+
+export const postfChangePassword = async (req, res) => {
+    const { email, password, confirmPassword } = req.body;
+
+    const renderChange = (error) =>
+        res.render('user/change-password', {
+            title: 'Change Password',
+            email,
+            error,
+        });
+
+    if (password !== confirmPassword) {
+        return renderChange('Passwords do not match.');
+    }
+
+    try {
+        const hash = await bcrypt.hash(password, 12);
+
+        const user = await User.findOne({ email: email.toLowerCase() });
+        if (!user) return renderChange('Something went wrong. Please try again.');
+
+        await User.findByIdAndUpdate(user._id, { passwordHash: hash, lastLogin: new Date() });
+
+        req.session.user = {
+            id: user._id,
+            email: user.email,
+            role: 'user',
+            isPremium: user.isPremium,
+        };
+
+        res.redirect('/');
+
+    } catch (err) {
+        console.error('[postfChangePassword error]', err); // ← see real error
+        renderChange('Something went wrong. Please try again.');
     }
 };
 

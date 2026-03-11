@@ -1,349 +1,303 @@
 <%- include('../partials/user-head') %>
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #000;
-            color: white;
-            min-height: 100vh;
-            padding: 2rem 0;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
-                url('https://res.cloudinary.com/deutxfkar/image/upload/v1771836691/avengers,35.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000;
+    color: white;
+    min-height: 100vh;
+    padding: 2rem 0;
+    background-image: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)),
+        url('https://res.cloudinary.com/deutxfkar/image/upload/v1771836691/avengers,35.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
 
-        .logo-text {
-            font-family: 'Anton', sans-serif;
-            letter-spacing: 1px;
-        }
+.logo-text{
+    font-family:'Anton',sans-serif;
+    letter-spacing:1px;
+}
 
-        .signup-card {
-            background-color: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid #333;
-            max-width: 800px;
-            margin: 0 auto;
-            border-top: 4px solid #E63946;
-        }
+.signup-card{
+    background-color:rgba(18,18,18,0.95);
+    backdrop-filter:blur(10px);
+    border:1px solid #333;
+    max-width:800px;
+    margin:0 auto;
+    border-top:4px solid #E63946;
+}
 
-        .form-label {
-            color: #fff;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-bottom: 0.3rem;
-        }
+.form-label{
+    color:#fff;
+    font-size:0.85rem;
+    font-weight:500;
+}
 
-        .form-control,
-        .form-select {
-            background-color: #222;
-            border: 1px solid #444;
-            color: white;
-            padding: 0.7rem;
-        }
+.form-control,.form-select{
+    background-color:#222;
+    border:1px solid #444;
+    color:white;
+}
 
-        .form-control:focus,
-        .form-select:focus {
-            background-color: #222;
-            border-color: #E63946;
-            color: white;
-            box-shadow: none;
-        }
+.form-control:focus,.form-select:focus{
+    border-color:#E63946;
+    box-shadow:none;
+}
 
-        .section-title {
-            color: #E63946;
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #333;
-        }
+.section-title{
+    color:#E63946;
+    font-size:0.9rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    border-bottom:1px solid #333;
+    padding-bottom:.4rem;
+}
 
-        .btn-danger {
-            background-color: #E63946;
-            border: none;
-            padding: 0.8rem 2rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            transition: all 0.3s;
-        }
+.btn-danger{
+    background:#E63946;
+    border:none;
+}
 
-        .btn-danger:hover {
-            background-color: #c92a36;
-            transform: translateY(-2px);
-        }
+.btn-google{
+    background:white;
+    color:#333;
+    font-weight:600;
+}
 
-        .btn-google {
-            background-color: white;
-            color: #333;
-            font-weight: 600;
-            transition: all 0.3s;
-            width: 100%;
-            padding: 0.7rem;
-        }
+#other-gender-input{
+    display:none;
+}
+</style>
 
-        .btn-google:hover {
-            background-color: #f1f1f1;
-            transform: translateY(-2px);
-        }
 
-        #other-gender-input {
-            display: none;
-        }
-    </style>
+<body class="bg-black text-light">
 
-    <body class="bg-black text-light">
-        <div class="container">
-            <div class="signup-card p-4 p-md-5 rounded-0 shadow-lg">
+<div class="container">
+    <div class="signup-card p-4 p-md-5 rounded-0 shadow-lg">
 
-                <div class="text-center mb-5">
-                    <h2 class="logo-text mb-1">JOIN COMIZON<span class="text-danger">.</span></h2>
-                    <p class="text-muted">Create your account to start your collection.</p>
-                </div>
-
-                <% if (locals.error) { %>
-                    <div class="alert alert-danger rounded-0">
-                        <%= error %>
-                    </div>
-                    <% } %>
-
-                        <form action="/signup" method="POST">
-
-                            <!-- Personal Info -->
-                            <div class="mb-4">
-                                <h5 class="section-title">Personal Information</h5>
-                                <div class="row g-3">
-                                    <div class="col-md-4">
-                                        <label class="form-label">First Name</label>
-                                        <input type="text" name="firstName"
-                                            class="form-control <%= locals.fieldErrors?.firstName ? 'border-danger' : '' %>"
-                                            value="<%= locals.formData?.firstName || '' %>" required>
-                                        <% if (locals.fieldErrors?.firstName) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.firstName %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label">Last Name</label>
-                                        <input type="text" name="lastName"
-                                            class="form-control <%= locals.fieldErrors?.lastName ? 'border-danger' : '' %>"
-                                            value="<%= locals.formData?.lastName || '' %>" required>
-                                        <% if (locals.fieldErrors?.lastName) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.lastName %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label">Gender</label>
-                                        <select
-                                            class="form-select <%= locals.fieldErrors?.gender ? 'border-danger' : '' %>"
-                                            name="gender" id="gender-select" onchange="toggleGenderInput()" required>
-                                            <option value="" disabled <%=!locals.formData?.gender ? 'selected' : '' %>
-                                                >Select Gender</option>
-                                            <option value="male" <%=locals.formData?.gender==='male' ? 'selected' : ''
-                                                %>>Male</option>
-                                            <option value="female" <%=locals.formData?.gender==='female' ? 'selected'
-                                                : '' %>>Female</option>
-                                            <option value="other" <%=locals.formData?.gender==='other' ? 'selected' : ''
-                                                %>>Other</option>
-                                        </select>
-                                        <% if (locals.fieldErrors?.gender) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.gender %>
-                                            </div>
-                                            <% } %>
-                                                <input type="text" name="genderOther" id="other-gender-input"
-                                                    class="form-control mt-2" placeholder="Please specify"
-                                                    value="<%= locals.formData?.genderOther || '' %>"
-                                                    style="display: <%= locals.formData?.gender === 'other' ? 'block' : 'none' %>">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Account Info -->
-                            <div class="mb-4">
-                                <h5 class="section-title">Account Details</h5>
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">Username</label>
-                                        <input type="text" name="username"
-                                            class="form-control <%= locals.fieldErrors?.username ? 'border-danger' : '' %>"
-                                            value="<%= locals.formData?.username || '' %>" required>
-                                        <% if (locals.fieldErrors?.username) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.username %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Email Address</label>
-                                        <input type="email" name="email"
-                                            class="form-control <%= locals.fieldErrors?.email ? 'border-danger' : '' %>"
-                                            value="<%= locals.formData?.email || '' %>" required>
-                                        <% if (locals.fieldErrors?.email) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.email %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Mobile Number</label>
-                                        <div class="input-group">
-                                            <select name="countryCode" class="form-select" style="max-width:100px;">
-                                                <option value="+1" <%=locals.formData?.countryCode==='+1' ? 'selected'
-                                                    : '' %>>+1 (US)</option>
-                                                <option value="+44" <%=locals.formData?.countryCode==='+44' ? 'selected'
-                                                    : '' %>>+44 (UK)</option>
-                                                <option value="+91" <%=locals.formData?.countryCode==='+91' ? 'selected'
-                                                    : '' %>>+91 (IN)</option>
-                                                <option value="+81" <%=locals.formData?.countryCode==='+81' ? 'selected'
-                                                    : '' %>>+81 (JP)</option>
-                                            </select>
-                                            <input type="tel" name="phone"
-                                                class="form-control <%= locals.fieldErrors?.phone ? 'border-danger' : '' %>"
-                                                value="<%= locals.formData?.phone || '' %>" required>
-                                        </div>
-                                        <% if (locals.fieldErrors?.phone) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.phone %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Password -->
-                            <div class="mb-4">
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label">Password</label>
-                                        <div class="input-group">
-                                            <input type="password" name="password"
-                                                class="form-control <%= locals.fieldErrors?.password ? 'border-danger' : '' %> password-field"
-                                                required>
-                                            <button type="button"
-                                                class="btn btn-outline-secondary border-secondary toggle-password">
-                                                <i class="fas fa-eye text-white"></i>
-                                            </button>
-                                        </div>
-                                        <% if (locals.fieldErrors?.password) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.password %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Confirm Password</label>
-                                        <div class="input-group">
-                                            <input type="password" name="confirmPassword"
-                                                class="form-control <%= locals.fieldErrors?.confirmPassword ? 'border-danger' : '' %> password-field"
-                                                required>
-                                            <button type="button"
-                                                class="btn btn-outline-secondary border-secondary toggle-password">
-                                                <i class="fas fa-eye text-white"></i>
-                                            </button>
-                                        </div>
-                                        <% if (locals.fieldErrors?.confirmPassword) { %>
-                                            <div class="text-danger small mt-1">
-                                                <%= fieldErrors.confirmPassword %>
-                                            </div>
-                                            <% } %>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Address -->
-                            <div class="mb-4">
-                                <h5 class="section-title">Address <span
-                                        class="text-muted fw-normal text-lowercase">(optional)</span></h5>
-                                <div class="row g-3">
-                                    <div class="col-12">
-                                        <label class="form-label">Address Line 1</label>
-                                        <input type="text" name="address1" class="form-control"
-                                            value="<%= locals.formData?.address1 || '' %>">
-                                    </div>
-                                    <div class="col-12">
-                                        <label class="form-label">Address Line 2</label>
-                                        <input type="text" name="address2" class="form-control"
-                                            value="<%= locals.formData?.address2 || '' %>">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label">City</label>
-                                        <input type="text" name="city" class="form-control"
-                                            value="<%= locals.formData?.city || '' %>">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label">State / Province</label>
-                                        <input type="text" name="state" class="form-control"
-                                            value="<%= locals.formData?.state || '' %>">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label class="form-label">Pincode</label>
-                                        <input type="text" name="pincode" class="form-control"
-                                            value="<%= locals.formData?.pincode || '' %>">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label class="form-label">Country</label>
-                                        <input type="text" name="country" class="form-control"
-                                            value="<%= locals.formData?.country || '' %>">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Actions -->
-                            <div class="row mt-5 align-items-center">
-                                <div class="col-md-6 mb-3 mb-md-0">
-                                    <button type="submit" class="btn btn-danger w-100 py-3 text-uppercase">
-                                        Create Account
-                                    </button>
-                                </div>
-                                <div class="col-md-6">
-                                    <a href="/auth/google" class="btn btn-google w-100 py-3 text-decoration-none">
-                                        <i class="fab fa-google me-2 text-danger"></i> Sign up with Google
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div class="text-center mt-4">
-                                <p class="text-white small">
-                                    Already member?
-                                    <a href="/login" class="text-danger fw-bold text-decoration-none">Login Here</a>
-                                </p>
-                            </div>
-
-                        </form>
-            </div>
+        <div class="text-center mb-5">
+            <h2 class="logo-text mb-1">JOIN COMIZON<span class="text-danger">.</span></h2>
+            <p class="text-muted">Create your account to start your collection.</p>
         </div>
 
-        <script>
-            function toggleGenderInput() {
-                const select = document.getElementById('gender-select');
-                const otherInput = document.getElementById('other-gender-input');
-                otherInput.style.display = select.value === 'other' ? 'block' : 'none';
-            }
+        <% if(locals.error){ %>
+        <div class="alert alert-danger rounded-0">
+            <%= locals.error %>
+        </div>
+        <% } %>
 
-            document.querySelectorAll('.toggle-password').forEach(button => {
-                button.addEventListener('click', function () {
-                    const input = this.previousElementSibling;
-                    const icon = this.querySelector('i');
+        <form action="/signup" method="POST">
 
-                    if (input.type === 'password') {
-                        input.type = 'text';
-                        icon.classList.remove('fa-eye');
-                        icon.classList.add('fa-eye-slash');
-                    } else {
-                        input.type = 'password';
-                        icon.classList.remove('fa-eye-slash');
-                        icon.classList.add('fa-eye');
-                    }
-                });
-            });
-        </script>
-    </body>
+            <!-- PERSONAL INFO -->
+            <div class="mb-4">
+                <h5 class="section-title">Personal Information</h5>
 
-    </html>
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="firstName"
+                            class="form-control <%= locals.fieldErrors?.firstName ? 'border-danger':'' %>"
+                            value="<%= locals.formData?.firstName || '' %>">
+                        <% if(locals.fieldErrors?.firstName){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.firstName %></div>
+                        <% } %>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="lastName"
+                            class="form-control <%= locals.fieldErrors?.lastName ? 'border-danger':'' %>"
+                            value="<%= locals.formData?.lastName || '' %>">
+                        <% if(locals.fieldErrors?.lastName){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.lastName %></div>
+                        <% } %>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Gender</label>
+                        <select name="gender"
+                            id="gender-select"
+                            class="form-select <%= locals.fieldErrors?.gender ? 'border-danger':'' %>"
+                            onchange="toggleGenderInput()">
+                            <option value="">Select Gender</option>
+                            <option value="male" <%= locals.formData?.gender==='male'?'selected':'' %>>Male</option>
+                            <option value="female" <%= locals.formData?.gender==='female'?'selected':'' %>>Female</option>
+                            <option value="other" <%= locals.formData?.gender==='other'?'selected':'' %>>Other</option>
+                        </select>
+                        <% if(locals.fieldErrors?.gender){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.gender %></div>
+                        <% } %>
+                        <input type="text"
+                            name="genderOther"
+                            id="other-gender-input"
+                            class="form-control mt-2"
+                            placeholder="Please specify"
+                            value="<%= locals.formData?.genderOther || '' %>"
+                            style="display:<%= locals.formData?.gender==='other'?'block':'none' %>">
+                    </div>
+
+                </div>
+            </div><!-- end PERSONAL INFO -->
+
+
+            <!-- ACCOUNT INFO -->
+            <div class="mb-4">
+                <h5 class="section-title">Account Details</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Username</label>
+                        <input type="text"
+                            name="username"
+                            class="form-control <%= locals.fieldErrors?.username ? 'border-danger':'' %>"
+                            value="<%= locals.formData?.username || '' %>">
+                        <% if(locals.fieldErrors?.username){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.username %></div>
+                        <% } %>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="text"
+                            name="email"
+                            class="form-control <%= locals.fieldErrors?.email ? 'border-danger':'' %>"
+                            value="<%= locals.formData?.email || '' %>">
+                        <% if(locals.fieldErrors?.email){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.email %></div>
+                        <% } %>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile Number</label>
+                        <div class="input-group">
+                            <select name="countryCode" class="form-select" style="max-width:100px;">
+                                <option value="+1">+1</option>
+                                <option value="+44">+44</option>
+                                <option value="+91" selected>+91</option>
+                            </select>
+                            <input type="tel"
+                                name="phone"
+                                class="form-control <%= locals.fieldErrors?.phone ? 'border-danger':'' %>"
+                                value="<%= locals.formData?.phone || '' %>">
+                        </div>
+                        <% if(locals.fieldErrors?.phone){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.phone %></div>
+                        <% } %>
+                    </div>
+
+                </div>
+            </div><!-- end ACCOUNT INFO -->
+
+
+            <!-- PASSWORD -->
+            <div class="mb-4">
+                <h5 class="section-title">Password</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password"
+                                name="password"
+                                class="form-control password-field <%= locals.fieldErrors?.password ? 'border-danger':'' %>">
+                            <button type="button"
+                                class="btn btn-outline-secondary toggle-password">
+                                <i class="fas fa-eye text-white"></i>
+                            </button>
+                        </div>
+                        <% if(locals.fieldErrors?.password){ %>
+                        <div class="text-danger small"><%= locals.fieldErrors.password %></div>
+                        <% } %>
+
+                        <!-- PASSWORD RULES -->
+                        <% if(locals.passwordCriteria){ %>
+                        <div class="small mt-2">
+                            <% locals.passwordCriteria.forEach(rule=>{ %>
+                            <div class="<%= rule.passed?'text-success':'text-danger' %>">
+                                <%= rule.passed?'✓':'✗' %> <%= rule.label %>
+                            </div>
+                            <% }) %>
+                        </div>
+                        <% } %>
+                    </div><!-- end password col -->
+
+                    <div class="col-md-6">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <input type="password"
+                                name="confirmPassword"
+                                class="form-control password-field <%= locals.fieldErrors?.confirmPassword ? 'border-danger':'' %>"
+                                required>
+                            <button type="button"
+                                class="btn btn-outline-secondary toggle-password">
+                                <i class="fas fa-eye text-white"></i>
+                            </button>
+                        </div>
+                        <% if(locals.fieldErrors?.confirmPassword){ %>
+                        <div class="text-danger small mt-1">
+                            <%= locals.fieldErrors.confirmPassword %>
+                        </div>
+                        <% } %>
+                    </div><!-- end confirm password col -->
+
+                </div>
+            </div><!-- end PASSWORD -->
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-danger w-100 py-3">
+                        Create Account
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <a href="/auth/google"
+                        class="btn btn-google w-100 py-3 text-decoration-none">
+                        <i class="fab fa-google me-2 text-danger"></i>
+                        Sign up with Google
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="small">
+                    Already a member?
+                    <a href="/login" class="text-danger fw-bold">Login Here</a>
+                </p>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<script>
+function toggleGenderInput(){
+    const select = document.getElementById('gender-select');
+    const other  = document.getElementById('other-gender-input');
+    other.style.display = select.value === 'other' ? 'block' : 'none';
+}
+
+document.querySelectorAll('.toggle-password').forEach(btn => {
+    btn.addEventListener('click', function(){
+        const input = this.previousElementSibling;
+        const icon  = this.querySelector('i');
+        if(input.type === 'password'){
+            input.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

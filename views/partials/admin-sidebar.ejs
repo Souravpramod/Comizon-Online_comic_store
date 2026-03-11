@@ -6,47 +6,54 @@
 
     <nav class="sidebar-nav">
         <div class="nav-item">
-            <a href="/admin/users" class="nav-link">
+            <a href="/admin/dashboard" class="nav-link">
                 <i class="fas fa-chart-line"></i>
                 Dashboard
             </a>
         </div>
         <div class="nav-item">
-            <a href="/admin/users" class="nav-link">
+            <a href="/admin/products" class="nav-link <%= locals.title && locals.title.toLowerCase().includes('product') ? 'active' : '' %>">
                 <i class="fas fa-box"></i>
                 Products
             </a>
         </div>
         <div class="nav-item">
-            <a href="/admin/users" class="nav-link">
+            <a href="/admin/categories" class="nav-link <%= locals.title && locals.title.toLowerCase().includes('category') ? 'active' : '' %>">
                 <i class="fas fa-tags"></i>
                 Categories
             </a>
         </div>
         <div class="nav-item">
-            <a href="/admin/users" class="nav-link">
+            <a href="/admin/orders" class="nav-link">
                 <i class="fas fa-shopping-cart"></i>
                 Orders
             </a>
         </div>
         <div class="nav-item">
-            <a href="/admin/users" class="nav-link active">
+            <a href="/admin/users" class="nav-link <%= locals.title && locals.title.toLowerCase().includes('user') ? 'active' : '' %>">
                 <i class="fas fa-users"></i>
                 User Management
             </a>
         </div>
         <div class="nav-item">
-            <a href="/admin/users" class="nav-link">
+            <a href="/admin/reports" class="nav-link">
                 <i class="fas fa-chart-bar"></i>
                 Sales Reports
             </a>
         </div>
-        <div class="nav-item mt-4">
-            <a href="/admin/users" class="nav-link">
-                <i class="fas fa-store"></i>
-                Coupons
+        <div class="nav-item">
+            <a href="/admin/pgSettings" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                Page Settings
             </a>
         </div>
+        <div class="nav-item">
+            <a href="/admin/coupons" class="nav-link">
+                <i class="fas fa-store"></i>
+                Manage Coupons
+            </a>
+        </div>
+        
         <div class="nav-item">
             <a href="/admin/logout" class="nav-link">
                 <i class="fas fa-sign-out-alt"></i>
